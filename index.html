@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spoonbill Field Zine</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Lato:wght@400;700;900&display=swap">
+<style>
+/* VOICE everyday: a friendly guide faculty flip through
+   IDEA the zine as a real booklet lying open on a desk, pages turning on the spine
+   PICTURE the open book itself, spread across the first screen
+   COLOUR desk sand (night brown in dark), paper pages, berry accent, ink
+   TYPE Fraunces display + Lato text + Caveat handwriting
+   LAYOUT slim title row, the book centred, controls under it; phone shows one page at a time */
+:root{color-scheme:light dark;--desk:light-dark(#E9E1D3,#1E1A17);--deskline:light-dark(#D8CDBB,#3A322D);--ink:light-dark(#2B2420,#F1ECE4);--muted:light-dark(#5A4F48,#C9BFB4);--berry:#A8295C;--paper:#FBF7EF}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--desk);color:var(--ink);font:16px/1.5 "Lato","Helvetica Neue",Helvetica,sans-serif;margin:0;overflow-x:clip}
+.wrap{padding-block:20px 28px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;align-items:center;gap:16px}
+.head{width:100%;max-width:1120px;display:flex;justify-content:space-between;align-items:baseline;gap:8px 20px;flex-wrap:wrap}
+.head h1{margin:0;font:600 clamp(26px,3.4vw,36px)/1.05 "Fraunces",Georgia,serif;letter-spacing:-.02em}
+.head p{margin:0;color:var(--muted);font-size:15px}
+.stage{position:relative;width:100%;display:flex;justify-content:center}
+.stage.single{overflow:hidden}
+.book{position:relative;perspective:2400px;transition:transform .9s cubic-bezier(.3,.7,.2,1)}
+.leaf{position:absolute;top:0;height:100%;transform-origin:left center;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,.7,.2,1);cursor:pointer}
+.leaf.flipped{transform:rotateY(-180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--paper);overflow:hidden;box-shadow:0 1px 2px rgba(43,36,32,.18),0 10px 30px rgba(43,36,32,.12)}
+.face.back{transform:rotateY(180deg)}
+.face.front::after,.face.back::after{content:"";position:absolute;top:0;bottom:0;width:7%;pointer-events:none}
+.spread .face.front::after{left:0;background:linear-gradient(90deg,rgba(43,36,32,.16),rgba(43,36,32,0))}
+.spread .face.back::after{right:0;background:linear-gradient(270deg,rgba(43,36,32,.16),rgba(43,36,32,0))}
+.in{width:720px;height:900px;transform-origin:0 0;transform:scale(var(--s));padding:40px 48px 30px;display:flex;flex-direction:column;gap:22px;position:relative;font-family:"Lato","Helvetica Neue",sans-serif;color:#2B2420;background:#FBF7EF}
+.controls{display:flex;align-items:center;gap:16px}
+.controls button{height:48px;min-width:48px;padding:0 20px;border-radius:999px;font:900 16px "Lato",sans-serif;cursor:pointer;border:2px solid var(--ink);background:transparent;color:var(--ink)}
+.controls button.go{background:var(--berry);border-color:var(--berry);color:#fff}
+.controls button:disabled{opacity:.35;cursor:default}
+.controls button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#where{min-width:150px;text-align:center;font:700 24px "Caveat",cursive;color:var(--muted)}
+/* page parts, drawn at 720 x 900 */
+.top{display:flex;justify-content:space-between;align-items:center}
+.eb{font-size:12px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+.vol{font:700 26px "Caveat",cursive;color:#5A4F48}
+.folio{margin-top:auto;text-align:center;font:700 26px "Caveat",cursive;color:#5A4F48}
+.btn{display:inline-flex;align-items:center;height:50px;padding:0 26px;border-radius:999px;background:var(--berry);color:#fff;font-weight:900;font-size:16px;border:0;font-family:inherit;cursor:pointer}
+.btn.line{background:transparent;border:2px solid #2B2420;color:#2B2420}
+.hand{font-family:"Caveat",cursive}
+.chip{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;background:#11163A;border-radius:10px;padding:10px 14px}
+.chip b{font-size:11px;font-weight:900;letter-spacing:.12em;color:#9BA2FF}
+.chip span{font-size:15px;font-weight:700;color:#fff}
+.hero{display:flex;gap:24px;align-items:center}
+.hero div{flex:1;display:flex;flex-direction:column;gap:12px}
+.h{margin:0;font:600 62px/1.02 "Fraunces",Georgia,serif}
+.h em{font-weight:500;color:var(--berry)}
+.lead{margin:0;font-size:20px;line-height:1.5;color:#3A322D}
+.ring{width:160px;height:160px;flex:none;border:2.5px dashed var(--berry);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.card{position:relative;background:#fff;border-radius:6px;padding:30px 32px 26px;box-shadow:0 3px 0 #E6DFD4;display:flex;flex-direction:column;gap:14px;margin-top:6px}
+.tape{position:absolute;top:-13px;left:50%;margin-left:-60px;width:120px;height:26px;background:#F2D9A0;opacity:.85}
+.how{font:700 36px/1 "Caveat",cursive;color:var(--berry)}
+.step{display:flex;gap:16px;align-items:center;font-size:18px;line-height:1.45}
+.n{width:36px;height:36px;flex:none;border:2px solid #2B2420;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 24px "Caveat",cursive}
+.note{display:flex;align-items:center;gap:12px;transform:rotate(-1.5deg);padding-left:6px;font:28px/1.15 "Caveat",cursive;color:#4A403A}
+.toc{display:flex;flex-direction:column;border-top:1.5px solid #E6DFD4}
+.toc button{display:grid;grid-template-columns:56px 1fr 24px;gap:12px;align-items:center;min-height:84px;border:0;border-bottom:1.5px solid #E6DFD4;background:none;text-align:left;font-family:inherit;color:#2B2420;cursor:pointer;padding:0}
+.toc i{font:700 40px "Caveat",cursive;font-style:normal;color:var(--berry)}
+.toc strong{display:block;font-size:20px;font-weight:900}
+.toc small{font-size:16px;color:#4A403A}
+@media (prefers-reduced-motion:reduce){.leaf,.book{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="head">
+    <h1>The Spoonbill Field Zine</h1>
+    <p id="hint">Click a page, swipe, or use the arrow keys to turn it.</p>
+  </div>
+  <div class="stage" id="stage"><div class="book" id="book"></div></div>
+  <div class="controls">
+    <button id="prev" aria-label="Previous page">←</button>
+    <div id="where" aria-live="polite">Cover</div>
+    <button id="next" class="go" aria-label="Next page">→</button>
+  </div>
+</div>
+
+<template id="p1">
+<div class="in" style="gap:18px">
+  <div class="top"><div class="eb">Spoonbill Field Zine</div><div class="vol">Vol. 1</div></div>
+  <div style="position:absolute;top:96px;right:44px;width:132px;height:132px;border-radius:50%;background:var(--berry);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font:700 28px/1 'Caveat',cursive;transform:rotate(12deg)">Faculty<br>edition!</div>
+  <div style="display:flex;flex-direction:column;gap:4px;margin-top:28px">
+    <div style="font:italic 500 40px/1 'Fraunces',serif;color:var(--berry)">The Spoonbill</div>
+    <div style="font:600 104px/.95 'Fraunces',serif;letter-spacing:-.02em">Field Zine</div>
+  </div>
+  <div class="hand" style="font-size:34px;line-height:1.15;color:#3A322D;max-width:520px">How to run your LA team without losing your feathers.</div>
+  <div style="position:relative;width:624px;height:360px;flex:none">
+    <svg width="624" height="360" viewBox="0 0 624 360" role="img" aria-label="A flock of spoonbills flying in a V formation, with one small straggler trailing behind">
+      <defs><g id="fb">
+        <path d="M-38 2 L-70 6 M-38 5 L-70 10" stroke="#C2577F" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <path d="M-36 -4 L-54 -2 L-38 7 Z" fill="#D9608F"/>
+        <path d="M-6 -6 C 4 -46, 22 -60, 34 -64 C 26 -40, 20 -20, 16 -6 Z" fill="#D9608F"/>
+        <ellipse cx="0" cy="0" rx="40" ry="15" fill="#EE9DBE"/>
+        <path d="M34 -4 L60 -8" stroke="#F6E6EC" stroke-width="9" stroke-linecap="round" fill="none"/>
+        <circle cx="66" cy="-9" r="9" fill="#F1E6D2"/><circle cx="69" cy="-11" r="1.8" fill="#2B2420"/>
+        <path d="M74 -8 L104 -4" stroke="#A08A72" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+        <ellipse cx="108" cy="-3.5" rx="6.5" ry="3.8" fill="#A08A72"/>
+        <path d="M-16 -2 C -24 -40, -10 -66, 4 -74 C 6 -46, 10 -22, 16 0 Z" fill="#C2577F"/>
+      </g></defs>
+      <path d="M30 60 C 60 48, 90 48, 120 58 M470 40 C 500 30, 540 30, 580 42 M500 320 C 530 310, 570 310, 600 318" stroke="#D9CFC2" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      <use href="#fb" transform="translate(240 75) scale(0.8)"/><use href="#fb" transform="translate(240 285) scale(0.8)"/>
+      <use href="#fb" transform="translate(340 120) scale(0.9)"/><use href="#fb" transform="translate(340 235) scale(0.9)"/>
+      <use href="#fb" transform="translate(440 172)"/>
+      <path d="M14 194 L34 194 M8 204 L30 204 M16 214 L32 214" stroke="#B9B2AA" stroke-width="2" stroke-linecap="round"/>
+      <use href="#fb" transform="translate(84 204) rotate(-10) scale(0.6)"/>
+    </svg>
+    <div class="hand" style="position:absolute;left:0;top:236px;width:200px;font-size:23px;line-height:1.05;transform:rotate(-3deg)">Fashionably late. (Still looking for the syllabus.)</div>
+    <div class="hand" style="position:absolute;right:0;top:268px;width:150px;text-align:right;font-size:23px;line-height:1.05;transform:rotate(2deg)">Same direction, at last.</div>
+  </div>
+  <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center">
+    <div style="font-size:15px;font-weight:700;color:#5A4F48">8 tiny pages · 6 tools · 0 manuals</div>
+    <button class="btn" data-goto="2">Open it up →</button>
+  </div>
+</div>
+</template>
+
+<template id="p2">
+<div class="in">
+  <div class="top"><div class="eb">Spoonbill Field Zine</div></div>
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <h2 class="h" style="font-size:60px">What's <em>inside</em></h2>
+    <p class="lead" style="font-size:19px">Six tools, one page each. Tap a line to jump there.</p>
+  </div>
+  <div class="toc" id="toc"></div>
+  <div class="folio">2</div>
+</div>
+</template>
+
+<template id="p8">
+<div class="in">
+  <div class="top"><div class="eb">Spoonbill Field Zine</div></div>
+  <div class="chip"><b>IN THE SIDEBAR</b><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9BA2FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2z"/><path d="M22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg><span>How-to Guides</span></div>
+  <div class="hero"><div>
+    <h2 class="h" style="font-size:56px;line-height:1.04">Stuck? There's a <em>guide for that.</em></h2>
+    <p class="lead">Short how-to guides for every step, one click away in the sidebar.</p>
+  </div>
+  <div class="ring" style="width:140px;height:140px;transform:rotate(4deg)"><svg width="74" height="74" viewBox="0 0 24 24" fill="none" stroke="#A8295C" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2z"/><path d="M22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg></div></div>
+  <div style="flex:1;background:var(--berry);color:#fff;border-radius:18px;padding:30px 32px;display:flex;flex-direction:column;gap:14px;transform:rotate(-.8deg);margin-top:8px">
+    <div class="hand" style="font-size:32px;font-weight:700;line-height:1">The end. (Of the zine, not the semester.)</div>
+    <div style="font:600 46px/1.04 'Fraunces',serif">That's the whole flock.</div>
+    <div style="font-size:18px">Six tools, one login, zero carrier pigeons.</div>
+    <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:20px">
+      <div><div class="eb">Wade in here</div><div style="font-size:22px;font-weight:900;margin-top:6px">[SPOONBILL LINK]</div></div>
+      <div style="width:104px;height:104px;background:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#5A4F48">[QR CODE]</div>
+    </div>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:center"><div class="folio" style="margin:0">8</div><button class="btn line" data-goto="1">Back to the cover ↺</button></div>
+</div>
+</template>
+
+<script>
+{
+const ICON = {
+  pick:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 11l2 2 4-4"/>',
+  ready:'<path d="M5 13l4 4L19 7"/><circle cx="12" cy="12" r="10"/>',
+  book:'<path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2z"/><path d="M22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/>',
+  upload:'<path d="M12 15V4M7 9l5-5 5 5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>',
+  mega:'<path d="M3 10v4h4l6 4V6L7 10z"/><path d="M17 9a4 4 0 0 1 0 6"/>',
+  megaBig:'<path d="M3 10v4h4l6 4V6L7 10z"/><path d="M17 9a4 4 0 0 1 0 6"/><path d="M19.5 6.5a8 8 0 0 1 0 11"/>',
+  chat:'<path d="M4 5h12v9H8l-4 3z"/><path d="M16 9h4v9l-3-2h-7v-2"/>'
+};
+const TOOLS = [
+  {p:3,name:'Pick-LA Tool',chip:'pick',big:'pick',a:'Find your',b:'flock.',lead:"Choose the LAs who'll work with your course.",short:'Choose the LAs for your course.',steps:['Open <strong>Pick-LA Tool</strong> under Home.','[Look over your LA candidates.]','[Confirm your picks.] Your team is set.'],note:'Bird fact: spoonbills nest in colonies. Teams just work better.',tilt:-1,rot:-6},
+  {p:4,name:'LA-ReadyGo Tool',chip:'ready',big:'ready',a:'Ready, set,',b:'wade in.',lead:'See that your LAs are prepped before each session.',short:'See that your LAs are ready for each session.',steps:['Open <strong>LA-ReadyGo Tool</strong> under Home.',"[See who's ready for this week.]","[Give a friendly nudge to anyone who isn't.]"],note:'Fewer "wait, was that this week?" moments. For everyone.',tilt:1,rot:5},
+  {p:5,name:'Course Materials',chip:'book',big:'upload',a:'Feed the',b:'flock.',lead:"Share the week's materials so your LAs show up ready, not winging it.",short:"Share the week's activities and worksheets.",steps:['Open <strong>Course Materials</strong>.',"Click [Upload] and add the week's activities or worksheets.",'Add a line on the goals and where students tend to get stuck.'],note:'Spoonbills sweep for hours to find food. You just drag and drop.',tilt:-1,rot:-4},
+  {p:6,name:'Announcements',chip:'mega',big:'megaBig',a:'Say it',b:'once.',lead:'Reach your entire LA team instantly. Everyone sees the same message.',short:'Reach your whole team at once.',steps:['Open <strong>Announcements</strong>.','Click [New announcement] and write your note.','Post it. Your whole team gets it at once.'],note:'Replaces: six emails, three texts and one hallway "did you hear?"',tilt:1,rot:6},
+  {p:7,name:'Course Chat',chip:'chat',big:'chat',a:'Goodbye,',b:'group-text chaos.',lead:"One place for your team's questions and answers.",short:"One place for your team's questions.",steps:['Open <strong>Course Chat</strong>.','Ask a question, or answer one.','The whole team sees it, so each question gets answered once.'],note:'Your personal phone sends its thanks.',tilt:-1,rot:-5}
+];
+const svg = (d,size,color,w) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const toolPage = t => `<div class="in">
+  <div class="top"><div class="eb">Spoonbill Field Zine</div></div>
+  <div class="chip"><b>IN THE SIDEBAR</b>${svg(ICON[t.chip],18,'#9BA2FF',1.8)}<span>${t.name}</span></div>
+  <div class="hero"><div><h2 class="h">${t.a} <em>${t.b}</em></h2><p class="lead">${t.lead}</p></div>
+  <div class="ring" style="transform:rotate(${t.rot}deg)">${svg(ICON[t.big],84,'#A8295C',1.4)}</div></div>
+  <div class="card" style="transform:rotate(${t.tilt}deg)"><div class="tape" style="transform:rotate(${-t.tilt*2}deg)"></div><div class="how">How to:</div>
+  ${t.steps.map((s,i)=>`<div class="step"><div class="n">${i+1}</div><div>${s}</div></div>`).join('')}</div>
+  <div class="note"><svg width="54" height="34" viewBox="0 0 54 34" fill="none" stroke="#4A403A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6 C 14 30, 32 30, 48 18"/><path d="M40 14 L48 18 L42 25"/></svg><div>${t.note}</div></div>
+  <div class="folio">${t.p}</div></div>`;
+
+const tpl = id => document.getElementById(id).innerHTML;
+const toc = [...TOOLS.map(t=>[t.p,t.name,t.short]),[8,'How-to Guides',"Short guides for when you're stuck."]];
+const p2 = tpl('p2').replace('<div class="toc" id="toc"></div>', '<div class="toc">'+toc.map(([p,n,s])=>`<button data-goto="${p}"><i>${p}</i><span><strong>${n}</strong><small>${s}</small></span><span aria-hidden="true">→</span></button>`).join('')+'</div>');
+const PAGES = [tpl('p1'), p2, ...TOOLS.map(toolPage), tpl('p8')];
+const N = PAGES.length;
+const BLANK = '<div class="in"></div>';
+
+const stage = document.getElementById('stage'), book = document.getElementById('book');
+const prevB = document.getElementById('prev'), nextB = document.getElementById('next'), where = document.getElementById('where');
+let mode = '', pageW = 0, leaves = [], page = 1;
+try { const h = window.claude?.hot?.data; if (h && h.page) page = h.page; } catch(e) {}
+window.claude?.hot?.snapshot?.(() => ({page}));
+
+function flips(){ return mode==='spread' ? Math.floor(page/2) : page-1; }
+function build(){
+  const W = stage.parentElement.clientWidth - 0;
+  const sw = stage.clientWidth || W;
+  const availH = Math.max(380, window.innerHeight - 190);
+  const newMode = sw >= 760 ? 'spread' : 'single';
+  pageW = newMode==='spread' ? Math.min(sw/2, availH/1.25, 560) : Math.max(Math.min(sw, availH/1.25, 520), Math.min(sw, 300));
+  pageW = Math.floor(pageW);
+  const pageH = Math.round(pageW*1.25);
+  mode = newMode;
+  stage.className = 'stage ' + mode;
+  stage.style.height = pageH + 'px';
+  book.style.width = (mode==='spread' ? pageW*2 : pageW) + 'px';
+  book.style.height = pageH + 'px';
+  book.style.setProperty('--s', pageW/720);
+  const pairs = mode==='spread' ? [[0,1],[2,3],[4,5],[6,7]] : PAGES.map((_,i)=>[i,-1]);
+  book.innerHTML = pairs.map(([a,b],i)=>`<div class="leaf" data-i="${i}" style="left:${mode==='spread'?pageW:0}px;width:${pageW}px">
+    <div class="face front" data-p="${a+1}">${PAGES[a]}</div>
+    <div class="face back" data-p="${b+1}" ${b<0?'aria-hidden="true"':''}>${b<0?BLANK:PAGES[b]}</div></div>`).join('');
+  leaves = [...book.querySelectorAll('.leaf')];
+  leaves.forEach(l => { l.style.transition = 'none'; });
+  render(true);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>leaves.forEach(l=>{ l.style.transition=''; })));
+}
+function zIndexes(){
+  const f = flips(), n = leaves.length;
+  leaves.forEach((l,i)=>{ if (!l.dataset.moving) l.style.zIndex = i < f ? i+1 : 2*n - i; });
+}
+function render(instant){
+  const f = flips(), n = leaves.length;
+  leaves.forEach((l,i)=>{
+    const want = i < f, has = l.classList.contains('flipped');
+    if (want !== has && !instant){
+      l.dataset.moving = '1'; l.style.zIndex = 3*n;
+      clearTimeout(l._t); l._t = setTimeout(()=>{ delete l.dataset.moving; zIndexes(); }, 900);
+    }
+    l.classList.toggle('flipped', want);
+    l.querySelector('.front').inert = want;
+    l.querySelector('.back').inert = !want;
+  });
+  zIndexes();
+  let shift = 0;
+  if (mode==='spread'){ if (f===0) shift = -pageW/2; else if (f===4) shift = pageW/2; }
+  book.style.transform = `translateX(${shift}px)`;
+  const last = mode==='spread' ? 8 : N;
+  where.textContent = page===1 ? 'Cover' : (mode==='spread' && page<8 ? `Pages ${2*f}–${2*f+1} of ${N}` : `Page ${page} of ${N}`);
+  prevB.disabled = page===1;
+  nextB.disabled = mode==='spread' ? f>=4 : page>=N;
+}
+function goto(p){ page = Math.min(N, Math.max(1, p)); render(false); }
+function step(d){
+  if (mode==='spread'){ const f = flips() + d; if (f<0||f>4) return; page = f===0 ? 1 : 2*f; render(false); }
+  else goto(page + d);
+}
+prevB.onclick = ()=>step(-1); nextB.onclick = ()=>step(1);
+book.addEventListener('click', e=>{
+  const g = e.target.closest('[data-goto]');
+  if (g){ e.stopPropagation(); goto(+g.dataset.goto); return; }
+  const face = e.target.closest('.face'); if (!face) return;
+  if (mode==='spread') step(face.classList.contains('back') ? -1 : 1);
+  else { const r = book.getBoundingClientRect(); step(e.clientX - r.left < r.width*0.3 ? -1 : 1); }
+});
+let sx = null;
+book.addEventListener('pointerdown', e=>{ sx = e.clientX; });
+book.addEventListener('pointerup', e=>{ if (sx===null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 50){ step(dx<0?1:-1); book.dataset.swiped='1'; setTimeout(()=>delete book.dataset.swiped,50);} });
+book.addEventListener('click', e=>{ if (book.dataset.swiped){ e.stopImmediatePropagation(); } }, true);
+document.addEventListener('keydown', e=>{ if (e.key==='ArrowRight') step(1); if (e.key==='ArrowLeft') step(-1); });
+let lastW = 0;
+new ResizeObserver(()=>{ const w = stage.clientWidth; if (Math.abs(w-lastW) > 2){ lastW = w; build(); } }).observe(stage.parentElement);
+window.addEventListener('resize', ()=>build());
+}
+</script>
+</body>
+</html>
