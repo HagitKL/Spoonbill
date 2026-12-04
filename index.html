@@ -278,7 +278,7 @@ fsB.onclick = ()=>{
   } catch(e) {}
   setFull(on);
 };
-document.addEventListener('fullscreenchange', ()=>{ if (!document.fullscreenElement && document.body.classList.contains('full')) setFull(false); else build(); });
+document.addEventListener('fullscreenchange', ()=>{ if (!document.fullscreenElement && document.body.classList.contains('full')) setFull(false); else requestAnimationFrame(build); });
 book.addEventListener('click', e=>{
   const g = e.target.closest('[data-goto]');
   if (g){ e.stopPropagation(); goto(+g.dataset.goto); return; }
@@ -291,9 +291,16 @@ book.addEventListener('pointerdown', e=>{ sx = e.clientX; });
 book.addEventListener('pointerup', e=>{ if (sx===null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 50){ step(dx<0?1:-1); book.dataset.swiped='1'; setTimeout(()=>delete book.dataset.swiped,50);} });
 book.addEventListener('click', e=>{ if (book.dataset.swiped){ e.stopImmediatePropagation(); } }, true);
 document.addEventListener('keydown', e=>{ if (e.key==='ArrowRight') step(1); if (e.key==='ArrowLeft') step(-1); if (e.key==='Escape' && document.body.classList.contains('full')) setFull(false); });
-let lastW = 0;
-new ResizeObserver(()=>{ const w = stage.clientWidth; if (Math.abs(w-lastW) > 2){ lastW = w; build(); } }).observe(stage.parentElement);
-window.addEventListener('resize', ()=>build());
+let raf = 0, lastW = 0, lastH = 0;
+function onResize(){
+  cancelAnimationFrame(raf);
+  raf = requestAnimationFrame(()=>{
+    const w = window.innerWidth, h = window.innerHeight;
+    if (Math.abs(w-lastW) > 2 || Math.abs(h-lastH) > 2){ lastW = w; lastH = h; build(); }
+  });
+}
+window.addEventListener('resize', onResize);
+build(); lastW = window.innerWidth; lastH = window.innerHeight;
 }
 </script>
 </body>
