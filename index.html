@@ -16,7 +16,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{background:var(--desk);color:var(--ink);font:16px/1.5 "Lato","Helvetica Neue",Helvetica,sans-serif;margin:0;overflow-x:clip}
-.wrap{padding-block:20px 28px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;align-items:center;gap:16px}
+.wrap{padding-block:16px 24px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;align-items:center;gap:16px}
 .head{width:100%;max-width:1120px;display:flex;justify-content:space-between;align-items:baseline;gap:8px 20px;flex-wrap:wrap}
 .head h1{margin:0;font:600 clamp(26px,3.4vw,36px)/1.05 "Fraunces",Georgia,serif;letter-spacing:-.02em}
 .head p{margin:0;color:var(--muted);font-size:15px}
@@ -32,7 +32,7 @@ body{background:var(--desk);color:var(--ink);font:16px/1.5 "Lato","Helvetica Neu
 .spread .face.back::after{right:0;background:linear-gradient(270deg,rgba(43,36,32,.16),rgba(43,36,32,0))}
 .in{width:720px;height:900px;transform-origin:0 0;transform:scale(var(--s));padding:40px 48px 30px;display:flex;flex-direction:column;gap:22px;position:relative;font-family:"Lato","Helvetica Neue",sans-serif;color:#2B2420;background:#FBF7EF}
 .controls{display:flex;align-items:center;gap:16px}
-.controls button{height:48px;min-width:48px;padding:0 20px;border-radius:999px;font:900 16px "Lato",sans-serif;cursor:pointer;border:2px solid var(--ink);background:transparent;color:var(--ink)}
+.controls button{height:44px;min-width:44px;padding:0 18px;border-radius:999px;font:900 16px "Lato",sans-serif;cursor:pointer;border:2px solid var(--ink);background:transparent;color:var(--ink)}
 .controls button.go{background:var(--berry);border-color:var(--berry);color:#fff}
 .controls button:disabled{opacity:.35;cursor:default}
 .controls button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
@@ -202,9 +202,10 @@ function flips(){ return mode==='spread' ? Math.floor(page/2) : page-1; }
 function build(){
   const W = stage.parentElement.clientWidth - 0;
   const sw = stage.clientWidth || W;
-  const availH = Math.max(380, window.innerHeight - 190);
+  const hd = document.querySelector('.head'), ct = document.querySelector('.controls');
+  const availH = Math.max(380, window.innerHeight - hd.offsetHeight - ct.offsetHeight - 80);
   const newMode = sw >= 760 ? 'spread' : 'single';
-  pageW = newMode==='spread' ? Math.min(sw/2, availH/1.25, 560) : Math.max(Math.min(sw, availH/1.25, 520), Math.min(sw, 300));
+  pageW = newMode==='spread' ? Math.min(sw/2, availH/1.25, 820) : Math.max(Math.min(sw, availH/1.25, 640), Math.min(sw, 300));
   pageW = Math.floor(pageW);
   const pageH = Math.round(pageW*1.25);
   mode = newMode;
